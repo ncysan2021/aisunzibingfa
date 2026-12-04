@@ -137,7 +137,7 @@
   .chapter-head{margin-bottom:30px;text-align:center} 
   .chapter-head h1{font-size:calc(var(--fs) * 1.7);letter-spacing:5px;margin:0 0 6px;font-weight:600} 
   .meta{color:var(--muted);font-size:13px;margin:0 0 20px;letter-spacing:1px}
-  .abstract{text-align:left;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:14px 18px;font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px;} .abstract b{color:var(--accent);margin-right:6px;letter-spacing:1px}
+  .abstract{position:relative;text-align:left;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:14px 82px 14px 18px;font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px;} .abstract b{color:var(--accent);margin-right:6px;letter-spacing:1px}
   
   .seg{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px 26px 20px;margin-bottom:26px;transition:border-color .2s;scroll-margin-top:80px;} 
   .seg:hover{border-color:var(--accent); border-color:color-mix(in srgb,var(--accent) 35%,var(--border))} 
@@ -189,7 +189,7 @@
   .trans::before{content:"译";display:block;font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:6px;opacity:.8;}
   
   .btn-tts { position:absolute;right:0px;top:0px; padding:2px 8px;font-size:12px;border-radius:4px; border:1px solid var(--border);color:var(--muted); background:var(--panel);opacity:0.8;transition:all 0.2s;z-index:5; cursor:pointer;} 
-  .trans:hover > .btn-tts, .plain-text:hover > .btn-tts, .example-wrapper:hover > .btn-tts, .story-wrapper:hover > .btn-tts, .source:hover > .btn-tts {opacity:1;} 
+  .abstract .btn-tts{top:10px;right:10px;} .trans:hover > .btn-tts, .abstract:hover > .btn-tts, .plain-text:hover > .btn-tts, .example-wrapper:hover > .btn-tts, .story-wrapper:hover > .btn-tts, .source:hover > .btn-tts {opacity:1;} 
   .btn-tts.playing { color:var(--accent);border-color:var(--accent); background: rgba(138,90,43,0.1); background: color-mix(in srgb,var(--accent) 10%,transparent);opacity:1; }
   
   .plain-text { position: relative; margin-top: 12px; padding: 12px 16px; background: var(--plain-bg); border-left: 3px solid var(--plain-border); border-radius: 4px; font-size: calc(var(--fs) - 3px); line-height: 1.8; } 
@@ -314,6 +314,10 @@
     .review-box li{font-size:14px;}
   }
 
+
+  /* Keep the TTS control out of the source text flow */
+  .seg > .source{padding-top:34px;}
+  .seg > .source > .btn-tts{top:0;right:0;}
 </style>
 </head>
 <body>
@@ -362,7 +366,7 @@
       <li class="disabled"><span>行军第九</span></li>
       <li class="disabled"><span>地形第十</span></li>
       <li class="disabled"><span>九地第十一</span></li>
-      <li class="disabled"><span>火攻第十二</span></li>
+      <li><a href="../huo-gong/">火攻第十二</a></li>
       <li class="disabled"><span>用间第十三</span></li>
     </ol>
   </nav>
@@ -850,6 +854,11 @@
 
     initTTS('.trans', function(el) { return el.querySelector('p').innerText; });
     initTTS('.plain-text', function(el) { return el.querySelector('p').innerText; });
+    initTTS('.abstract', function(el) {
+      var clone = el.cloneNode(true);
+      clone.querySelectorAll('.btn-tts').forEach(function(n){ n.remove(); });
+      return clone.textContent.trim();
+    });
     initTTS('.example-wrapper, .story-wrapper', function(el) {
       var clone = el.querySelector('.source').cloneNode(true);
       clone.querySelectorAll('.img-container, .btn-tts').forEach(function(n){ n.remove(); });
@@ -864,7 +873,7 @@
 
     document.addEventListener('visibilitychange', function() { if (document.hidden) stopTTS(); });
   } else {
-    $$('.trans, .plain-text, .example-wrapper, .story-wrapper, .seg > .source').forEach(function(el) {
+    $$('.abstract, .trans, .plain-text, .example-wrapper, .story-wrapper, .seg > .source').forEach(function(el) {
       var btn = document.createElement('button');
       btn.className = 'btn-tts';
       btn.innerHTML = '不支持朗读';
