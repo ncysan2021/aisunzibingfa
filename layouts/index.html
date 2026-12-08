@@ -1,0 +1,472 @@
+{{ define "main" }}
+<style>
+  body.list .main{max-width:1240px;padding:0 22px 80px;}
+  .home-v2{
+    --paper:#f6f1e7;
+    --paper-2:#fbf8f1;
+    --ink:#1f1c18;
+    --ink-2:#3d362d;
+    --muted:#756b5d;
+    --bronze:#8a5a2b;
+    --bronze-2:#a9743f;
+    --olive:#6f7358;
+    --line:#ddd2c1;
+    --soft:#ece3d4;
+    --serif:"Noto Serif SC","Songti SC",STSong,SimSun,serif;
+    color:var(--ink);
+    background:var(--paper);
+    margin:0 -22px;
+    padding:0 22px 10px;
+  }
+  html[data-theme="dark"] .home-v2{
+    --paper:#151412;
+    --paper-2:#1c1a17;
+    --ink:#f1e9dc;
+    --ink-2:#d8cdbd;
+    --muted:#a99d8d;
+    --bronze:#c08a52;
+    --bronze-2:#d8a46b;
+    --olive:#9a9d7d;
+    --line:#3a332b;
+    --soft:#2a251f;
+  }
+  .home-v2,.home-v2 *{box-sizing:border-box;}
+  .home-v2 a{color:inherit;text-decoration:none;}
+  .home-v2 img{display:block;max-width:100%;}
+  .home-v2 .wrap{max-width:1180px;margin:0 auto;}
+  .home-v2 .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--bronze);font-weight:700;
+  }
+  .home-v2 .eyebrow::before{
+    content:"";width:22px;height:1px;background:var(--bronze);display:inline-block;
+  }
+  .home-v2 .hero{
+    display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;
+    padding:78px 0 62px;border-bottom:1px solid var(--line);
+  }
+  .home-v2 .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(2.35rem,4.2vw,4.15rem);
+    line-height:1.22;letter-spacing:.02em;font-weight:700;
+    margin:18px 0 20px;color:var(--ink);
+  }
+  .home-v2 .hero h1 .h1-kicker{
+    display:block;font-family:inherit;font-size:.33em;letter-spacing:.16em;
+    color:var(--muted);font-weight:500;margin-bottom:16px;
+  }
+  .home-v2 .hero h1 .accent{color:var(--bronze);}
+  .home-v2 .hero-lead{
+    font-size:16px;line-height:1.95;color:var(--muted);max-width:610px;margin:0 0 28px;
+  }
+  .home-v2 .hero-lead strong{color:var(--ink-2);font-weight:600;}
+  .home-v2 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  .home-v2 .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--bronze);
+    font-size:14px;font-weight:700;letter-spacing:.04em;transition:.2s ease;
+  }
+  .home-v2 .btn-primary{background:var(--bronze);color:#fffaf1;border-color:var(--bronze);}
+  .home-v2 .btn-primary:hover{background:var(--bronze-2);border-color:var(--bronze-2);transform:translateY(-2px);}
+  .home-v2 .btn-ghost{background:transparent;color:var(--ink-2);border-color:var(--line);}
+  .home-v2 .btn-ghost:hover{border-color:var(--bronze);color:var(--bronze);transform:translateY(-2px);}
+  .home-v2 .hero-stats{
+    display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);
+  }
+  .home-v2 .hero-stat strong{
+    display:block;font-family:var(--serif);font-size:24px;color:var(--ink);line-height:1.1;
+  }
+  .home-v2 .hero-stat span{display:block;font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.05em;}
+  .home-v2 .hero-visual{position:relative;}
+  .home-v2 .hero-frame{
+    position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    background:var(--soft);box-shadow:0 24px 60px -34px rgba(52,37,20,.55);
+  }
+  .home-v2 .hero-frame img{width:100%;height:470px;object-fit:cover;filter:saturate(.88) contrast(1.02);}
+  .home-v2 .hero-frame::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,14,8,.06) 0%,rgba(20,14,8,.62) 100%);
+    pointer-events:none;
+  }
+  .home-v2 .hero-caption{
+    position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:#fff8ec;
+    display:flex;justify-content:space-between;align-items:end;gap:14px;
+  }
+  .home-v2 .hero-caption b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;}
+  .home-v2 .hero-caption span{font-size:11px;opacity:.78;letter-spacing:.08em;}
+  .home-v2 .hero-seal{
+    position:absolute;top:18px;right:18px;z-index:1;width:54px;height:54px;
+    border:1px solid rgba(255,248,236,.55);color:#fff8ec;display:grid;place-items:center;
+    font-family:var(--serif);font-size:22px;line-height:1;background:rgba(35,20,9,.18);
+    backdrop-filter:blur(6px);
+  }
+  .home-v2 .section{padding:76px 0 0;}
+  .home-v2 .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:26px;}
+  .home-v2 .section-head .kicker{
+    display:block;font-size:11px;letter-spacing:.2em;color:var(--bronze);font-weight:700;margin-bottom:10px;
+  }
+  .home-v2 .section-head h2{
+    font-family:var(--serif);font-size:clamp(1.7rem,2.4vw,2.25rem);line-height:1.3;
+    margin:0;color:var(--ink);font-weight:700;letter-spacing:.02em;
+  }
+  .home-v2 .section-head p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.8;max-width:650px;}
+  .home-v2 .section-head .side-link{flex:none;font-size:13px;color:var(--bronze);font-weight:700;border-bottom:1px solid var(--bronze);padding-bottom:3px;}
+  .home-v2 .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .home-v2 .map-card{
+    display:block;background:var(--paper-2);border:1px solid var(--line);border-radius:9px;overflow:hidden;
+    transition:.22s ease;
+  }
+  .home-v2 .map-card:hover{transform:translateY(-4px);border-color:var(--bronze);box-shadow:0 18px 40px -28px rgba(55,37,18,.45);}
+  .home-v2 .map-cover{position:relative;height:215px;overflow:hidden;background:var(--soft);}
+  .home-v2 .map-cover img{width:100%;height:100%;object-fit:cover;filter:saturate(.86);transition:transform .5s ease;}
+  .home-v2 .map-card:hover .map-cover img{transform:scale(1.035);}
+  .home-v2 .map-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(20,14,8,.62));}
+  .home-v2 .map-cover .map-tag{
+    position:absolute;left:16px;bottom:14px;z-index:1;color:#fff8ec;font-size:12px;letter-spacing:.12em;
+  }
+  .home-v2 .map-body{padding:20px 20px 18px;}
+  .home-v2 .map-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;}
+  .home-v2 .map-title-row h3{font-family:var(--serif);font-size:23px;margin:0;color:var(--ink);}
+  .home-v2 .map-title-row .num{font-family:var(--serif);font-size:18px;color:var(--bronze);white-space:nowrap;}
+  .home-v2 .map-body p{margin:8px 0 15px;color:var(--muted);font-size:13.5px;line-height:1.8;min-height:49px;}
+  .home-v2 .bar{height:4px;background:var(--soft);overflow:hidden;border-radius:99px;}
+  .home-v2 .bar i{display:block;height:100%;background:var(--bronze);border-radius:99px;}
+  .home-v2 .map-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:12px;color:var(--muted);}
+  .home-v2 .map-foot b{color:var(--bronze);font-weight:700;}
+  .home-v2 .role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .home-v2 .role-card{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:20px 18px 17px;
+    transition:.2s ease;display:flex;flex-direction:column;
+  }
+  .home-v2 .role-card:hover{border-color:var(--bronze);transform:translateY(-3px);}
+  .home-v2 .role-no{font-family:var(--serif);font-size:12px;color:var(--bronze);letter-spacing:.12em;}
+  .home-v2 .role-card h3{font-family:var(--serif);font-size:19px;margin:8px 0 7px;color:var(--ink);}
+.home-v2 .role-book,.home-v2 .title-book{display:inline-block;vertical-align:2px;margin-left:6px;padding:2px 7px;border:1px solid rgba(166,83,6,.28);border-radius:999px;background:rgba(166,83,6,.07);color:var(--bronze);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-size:10px;font-weight:500;letter-spacing:.06em;line-height:1.5;white-space:nowrap;}
+.home-v2 .title-book{vertical-align:6px;margin-left:10px;padding:3px 9px;font-size:11px;}
+  .home-v2 .role-card p{font-size:12.5px;line-height:1.75;color:var(--muted);margin:0 0 14px;flex:1;}
+  .home-v2 .route{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11.5px;color:var(--muted);}
+  .home-v2 .route a{color:var(--ink-2);border-bottom:1px dotted var(--line);padding-bottom:1px;}
+  .home-v2 .route a:hover{color:var(--bronze);border-color:var(--bronze);}
+  .home-v2 .route i{font-style:normal;color:var(--bronze);opacity:.6;}
+  .home-v2 .dim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .home-v2 .dim-card{
+    border:1px solid var(--line);background:var(--paper-2);border-radius:8px;padding:19px 18px;
+    border-top:2px solid var(--bronze);transition:.2s ease;
+  }
+  .home-v2 .dim-card:nth-child(2){border-top-color:var(--olive);}
+  .home-v2 .dim-card:nth-child(3){border-top-color:#8a6f4d;}
+  .home-v2 .dim-card:nth-child(4){border-top-color:#6f7d84;}
+  .home-v2 .dim-card:nth-child(5){border-top-color:#9a6a45;}
+  .home-v2 .dim-card:nth-child(6){border-top-color:#7c7f6a;}
+  .home-v2 .dim-card:hover{transform:translateY(-3px);border-color:var(--bronze);}
+  .home-v2 .dim-card .dim-k{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;}
+  .home-v2 .dim-card h3{font-family:var(--serif);font-size:20px;margin:7px 0 7px;color:var(--ink);}
+  .home-v2 .dim-card p{font-size:12.5px;line-height:1.75;color:var(--muted);margin:0 0 12px;}
+  .home-v2 .chips{display:flex;flex-wrap:wrap;gap:5px;}
+  .home-v2 .chips a{font-size:11.5px;padding:3px 7px;border:1px solid var(--line);border-radius:3px;color:var(--ink-2);}
+  .home-v2 .chips a:hover{border-color:var(--bronze);color:var(--bronze);}
+  .home-v2 .latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .home-v2 .latest-card{
+    display:block;background:var(--paper-2);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.2s ease;
+  }
+  .home-v2 .latest-card:hover{transform:translateY(-4px);border-color:var(--bronze);}
+  .home-v2 .latest-card img{width:100%;height:150px;object-fit:cover;filter:saturate(.88);}
+  .home-v2 .latest-body{padding:15px 16px 14px;}
+  .home-v2 .latest-meta{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:.08em;color:var(--bronze);}
+  .home-v2 .latest-card h3{font-family:var(--serif);font-size:18px;line-height:1.45;margin:8px 0 6px;color:var(--ink);}
+  .home-v2 .latest-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0;}
+  .home-v2 .tool-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .home-v2 .tool-card{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:15px 16px;border:1px solid var(--line);border-radius:7px;background:transparent;
+    font-size:13.5px;font-weight:600;color:var(--ink-2);transition:.2s ease;
+  }
+  .home-v2 .tool-card span{color:var(--bronze);font-size:16px;line-height:1;}
+  .home-v2 .tool-card:hover{border-color:var(--bronze);background:var(--paper-2);}
+  .home-v2 .author{
+    display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;
+    margin-top:76px;padding:24px 26px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2);
+  }
+  .home-v2 .author img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--soft);}
+  .home-v2 .author h3{font-family:var(--serif);font-size:18px;margin:0 0 5px;color:var(--ink);}
+  .home-v2 .author p{font-size:12.5px;line-height:1.8;color:var(--muted);margin:0;max-width:720px;}
+  .home-v2 .author .author-link{font-size:12px;font-weight:700;color:var(--bronze);white-space:nowrap;border-bottom:1px solid var(--bronze);padding-bottom:2px;}
+  @media(max-width:980px){
+    .home-v2 .hero{grid-template-columns:1fr;gap:30px;padding-top:46px;}
+    .home-v2 .hero-frame img{height:340px;}
+    .home-v2 .role-grid{grid-template-columns:1fr 1fr;}
+    .home-v2 .dim-grid{grid-template-columns:1fr 1fr;}
+    .home-v2 .latest-grid{grid-template-columns:1fr 1fr;}
+    .home-v2 .tool-row{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:680px){
+    body.list .main{width:100%;padding:0 14px 60px;}
+    .home-v2{margin:0;padding:0 0 8px;}
+    .home-v2 .hero{padding:34px 0 42px;}
+    .home-v2 .hero h1{font-size:2.15rem;}
+    .home-v2 .hero-frame img{height:260px;}
+    .home-v2 .hero-stats{gap:18px;}
+    .home-v2 .hero-stat strong{font-size:21px;}
+    .home-v2 .map-grid,.home-v2 .role-grid,.home-v2 .dim-grid,.home-v2 .latest-grid,.home-v2 .tool-row{grid-template-columns:1fr;}
+    .home-v2 .section{padding-top:54px;}
+    .home-v2 .section-head{display:block;}
+    .home-v2 .section-head .side-link{display:inline-block;margin-top:12px;}
+    .home-v2 .author{grid-template-columns:auto 1fr;padding:20px;}
+    .home-v2 .author .author-link{grid-column:1/-1;margin-top:4px;}
+  }
+</style>
+
+<div class="home-v2">
+  <div class="wrap">
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">AI 视角的东方谋略库</div>
+        <h1>
+          <span class="h1-kicker">AI 孙子兵法 · 鬼谷子</span>
+          把兵法，读成<br><span class="accent">一套可用的决策系统</span>
+        </h1>
+        <p class="hero-lead">
+          十三篇《孙子兵法》，十四篇《鬼谷子》纵横术。用<strong>原文、翻译、六维定位、现代案例与复盘问题</strong>，把两千年前的判断，变成今天能用的工具。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/sunzi/">开始读孙子兵法 <span>→</span></a>
+          <a class="btn btn-ghost" href="/guiguzi/">进入鬼谷子实战</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>13 篇全上线</strong><span>共 13 篇 · 孙子兵法</span></div>
+          <div class="hero-stat"><strong>14 篇全上线</strong><span>共 14 篇 · 鬼谷子</span></div>
+          <div class="hero-stat"><strong>27</strong><span>篇深度导读</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img src="https://img.aisunzibingfa.com/chishu-header.jpg" width="1000" height="576" alt="持枢·中经：君主俯瞰群山" fetchpriority="high">
+          <div class="hero-seal">谋</div>
+          <div class="hero-caption">
+            <div><b>持枢·中经 · 天时四序</b><span>春生夏长，秋收冬藏</span></div>
+            <span>2026.12.09 完结</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="maps">
+      <div class="section-head">
+        <div>
+          <span class="kicker">01 / 两张地图</span>
+          <h2>先选一条主线</h2>
+          <p>孙子讲“怎么赢”，鬼谷子讲“怎么懂人”。两条线可以分开读，也可以在谈判桌上合起来用。</p>
+        </div>
+      </div>
+      <div class="map-grid">
+        <a class="map-card" href="/sunzi/">
+          <div class="map-cover">
+            <img src="https://img.aisunzibingfa.com/sunzi-header.jpg" width="1000" height="576" alt="孙子兵法导读" loading="lazy">
+            <span class="map-tag">SUN TZU · 13 CHAPTERS</span>
+          </div>
+          <div class="map-body">
+            <div class="map-title-row"><h3>孙子兵法导读</h3><span class="num">13 篇 / 共 13 篇</span></div>
+            <p>从“五事七计”到“用间先知”，按战略、战术、执行、复盘四条线，重建你的决策顺序。</p>
+            <div class="bar"><i style="width:100%"></i></div>
+            <div class="map-foot"><span>十三篇全部上线</span><b>进入导读 →</b></div>
+          </div>
+        </a>
+        <a class="map-card" href="/guiguzi/">
+          <div class="map-cover">
+            <img src="https://img.aisunzibingfa.com/mo-header.jpg" width="1000" height="576" alt="鬼谷子实战" loading="lazy">
+            <span class="map-tag">GUIGUZI · 14 CHAPTERS</span>
+          </div>
+          <div class="map-body">
+            <div class="map-title-row"><h3>鬼谷子实战</h3><span class="num">14 篇 / 共 14 篇</span></div>
+            <p>从捭阖、反应到揣、摩、权、谋、决，拆解识人、说服、结盟与决断，把沟通变成可训练的技术。</p>
+            <div class="bar"><i style="width:100%"></i></div>
+            <div class="map-foot"><span>十四篇全部上线</span><b>进入实战 →</b></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="routes">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 / 阅读路线</span>
+          <h2>你从哪一篇开始？</h2>
+          <p>不按顺序也能读。先选一个你现在的角色，再看它对应《孙子兵法》还是《鬼谷子》，按这条路走，用最少的时间拿到最能用的部分。</p>
+        </div>
+      </div>
+      <div class="role-grid">
+        <article class="role-card">
+          <span class="role-no">01</span>
+          <h3>管理者<span class="role-book">孙子兵法</span></h3>
+          <p>先学判断，再学用人。用“庙算、全胜、形与势”，建立团队的决策语言。</p>
+          <div class="route"><a href="/sunzi/shi-ji/">始计</a><i>→</i><a href="/sunzi/mou-gong/">谋攻</a><i>→</i><a href="/sunzi/jun-xing/">军形</a><i>→</i><a href="/sunzi/jiu-di/">九地</a></div>
+        </article>
+        <article class="role-card">
+          <span class="role-no">02</span>
+          <h3>创业者<span class="role-book">孙子兵法</span></h3>
+          <p>先算成本，再找不对称。用“作战、谋攻、虚实”，判断该不该打、在哪里打。</p>
+          <div class="route"><a href="/sunzi/shi-ji/">始计</a><i>→</i><a href="/sunzi/zuo-zhan/">作战</a><i>→</i><a href="/sunzi/mou-gong/">谋攻</a><i>→</i><a href="/sunzi/xu-shi/">虚实</a></div>
+        </article>
+        <article class="role-card">
+          <span class="role-no">03</span>
+          <h3>职场人<span class="role-book">鬼谷子</span></h3>
+          <p>先懂人，再说话。从“捭阖、反应、内揵”到“揣、摩”，练分寸，也练判断。</p>
+          <div class="route"><a href="/guiguzi/baihe/">捭阖</a><i>→</i><a href="/guiguzi/fanying/">反应</a><i>→</i><a href="/guiguzi/neijian/">内揵</a><i>→</i><a href="/guiguzi/chuai/">揣</a><i>→</i><a href="/guiguzi/mo/">摩</a></div>
+        </article>
+        <article class="role-card">
+          <span class="role-no">04</span>
+          <h3>学生 / 考试<span class="role-book">孙子兵法</span></h3>
+          <p>先搭框架，再记原文。用“始计、谋攻、军形、虚实、九地”，串起十三篇的骨架。</p>
+          <div class="route"><a href="/sunzi/shi-ji/">始计</a><i>→</i><a href="/sunzi/mou-gong/">谋攻</a><i>→</i><a href="/sunzi/jun-xing/">军形</a><i>→</i><a href="/sunzi/xu-shi/">虚实</a><i>→</i><a href="/sunzi/jiu-di/">九地</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="system">
+      <div class="section-head">
+        <div>
+          <span class="kicker">03 / 六维系统</span>
+          <h2>不是十三篇，是一套决策链<span class="title-book">孙子兵法</span></h2>
+          <p>这是《孙子兵法》的读法：把每一篇放回它该在的位置——先战略，再战术，再执行，最后复盘；所有动作都受资源与物理条件约束。《鬼谷子》则按看人、说话、决断的另一条线读。</p>
+        </div>
+        <a class="side-link" href="/sunzi/#chapters">看完整十三篇地图 →</a>
+      </div>
+      <div class="dim-grid">
+        <article class="dim-card">
+          <span class="dim-k">STRATEGY</span><h3>战略</h3>
+          <p>先问“该不该打、和谁打、什么时候打”。</p>
+          <div class="chips"><a href="/sunzi/shi-ji/">始计</a><a href="/sunzi/mou-gong/">谋攻</a><a href="/sunzi/jiu-di/">九地</a></div>
+        </article>
+        <article class="dim-card">
+          <span class="dim-k">TACTICS</span><h3>战术</h3>
+          <p>在局部制造优势，决定“在哪里打、怎么打”。</p>
+          <div class="chips"><a href="/sunzi/jun-xing/">军形</a><a href="/sunzi/bing-shi/">兵势</a><a href="/sunzi/xu-shi/">虚实</a></div>
+        </article>
+        <article class="dim-card">
+          <span class="dim-k">EXECUTION</span><h3>执行</h3>
+          <p>把判断变成动作，处理组织、节奏与现场。</p>
+          <div class="chips"><a href="/sunzi/zuo-zhan/">作战</a><a href="/sunzi/jiu-di/">九地</a><a href="/guiguzi/neijian/">内揵</a></div>
+        </article>
+        <article class="dim-card">
+          <span class="dim-k">REVIEW</span><h3>复盘</h3>
+          <p>从结果反推条件，把一次胜利变成可复制的方法。</p>
+          <div class="chips"><a href="/sunzi/shi-ji/">始计</a><a href="/sunzi/xu-shi/">虚实</a><a href="/guiguzi/chuai/">揣</a></div>
+        </article>
+        <article class="dim-card">
+          <span class="dim-k">CONSTRAINT</span><h3>资源约束</h3>
+          <p>钱、粮、人、时间，决定了你能打多大的仗。</p>
+          <div class="chips"><a href="/sunzi/zuo-zhan/">作战</a><a href="/sunzi/huo-gong/">火攻</a><a href="/guiguzi/feiqian/">飞箝</a></div>
+        </article>
+        <article class="dim-card">
+          <span class="dim-k">PHYSICAL LIMIT</span><h3>物理极限</h3>
+          <p>地形、天气、距离，不会因为意志而改变。</p>
+          <div class="chips"><a href="/sunzi/di-xing/">地形</a><a href="/sunzi/jiu-di/">九地</a><a href="/sunzi/huo-gong/">火攻</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="latest">
+      <div class="section-head">
+        <div>
+          <span class="kicker">04 / 最新更新</span>
+          <h2>刚写完的三篇</h2>
+          <p>每一篇都包含原文、全覆盖注解、白话翻译、现代案例与复盘问题。</p>
+        </div>
+        <a class="side-link" href="/sunzi/">看全部篇章 →</a>
+      </div>
+      <div class="latest-grid">
+        <a class="latest-card" href="/guiguzi/chishu/">
+          <img src="https://img.aisunzibingfa.com/chishu-header.jpg" width="1000" height="576" alt="持枢·中经" loading="lazy">
+          <div class="latest-body">
+            <div class="latest-meta"><span>鬼谷子 · 第十四</span><span>2026.12.09</span></div>
+            <h3>持枢·中经：天时四序</h3>
+            <p>春生夏长，秋收冬藏。守住天时，也守住主动权。</p>
+          </div>
+        </a>
+        <a class="latest-card" href="/guiguzi/benjing/">
+          <img src="https://img.aisunzibingfa.com/benjing-header.jpg" width="1000" height="576" alt="本经阴符七术" loading="lazy">
+          <div class="latest-body">
+            <div class="latest-meta"><span>鬼谷子 · 第十三</span><span>2026.12.09</span></div>
+            <h3>本经阴符七术：欲动天下，先动自己</h3>
+            <p>盛神、养志、实意、分威、散势、转圆、损兑，七层内功。</p>
+          </div>
+        </a>
+        <a class="latest-card" href="/sunzi/xing-jun/">
+          <img src="https://img.aisunzibingfa.com/xingjun-header.jpg" width="1000" height="576" alt="行军第九" loading="lazy">
+          <div class="latest-body">
+            <div class="latest-meta"><span>孙子兵法 · 第九</span><span>2026.12.08</span></div>
+            <h3>行军第九：处军相敌，令素行</h3>
+            <p>四种处军、六种绝地、三十二种敌情观察，最后落到纪律。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="section-head">
+        <div>
+          <span class="kicker">05 / 工具与实战</span>
+          <h2>读完，练一下</h2>
+        </div>
+      </div>
+      <div class="tool-row">
+        <a class="tool-card" href="/quotes/">经典语录 <span>→</span></a>
+        <a class="tool-card" href="/exam/">考试局 <span>→</span></a>
+        <a class="tool-card" href="/founders/">朋友创业圈 <span>→</span></a>
+        <a class="tool-card" href="/blueprint/">企业蓝图 <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="author">
+      <img src="https://img.aisunzibingfa.com/avatar.jpg" width="80" height="80" alt="吴雄山" loading="lazy">
+      <div>
+        <h3>吴雄山 · AI孙子兵法创办人</h3>
+        <p>用 AI 的视角重读东方谋略：原文精校、逐句注解、六维定位、现代案例。所有章节都标明原文与解读的边界，不把“现代类比”当成古人原意。</p>
+      </div>
+      <a class="author-link" href="/about/">关于本站 →</a>
+    </section>
+
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "AI孙子兵法与鬼谷子导读",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"孙子兵法导读","url":"https://aisunzibingfa.com/sunzi/"},
+    {"@type":"ListItem","position":2,"name":"始计第一","url":"https://aisunzibingfa.com/sunzi/shi-ji/"},
+    {"@type":"ListItem","position":3,"name":"作战第二","url":"https://aisunzibingfa.com/sunzi/zuo-zhan/"},
+    {"@type":"ListItem","position":4,"name":"谋攻第三","url":"https://aisunzibingfa.com/sunzi/mou-gong/"},
+    {"@type":"ListItem","position":5,"name":"军形第四","url":"https://aisunzibingfa.com/sunzi/jun-xing/"},
+    {"@type":"ListItem","position":6,"name":"兵势第五","url":"https://aisunzibingfa.com/sunzi/bing-shi/"},
+    {"@type":"ListItem","position":7,"name":"虚实第六","url":"https://aisunzibingfa.com/sunzi/xu-shi/"},
+    {"@type":"ListItem","position":8,"name":"军争第七","url":"https://aisunzibingfa.com/sunzi/jun-zheng/"},
+    {"@type":"ListItem","position":9,"name":"九变第八","url":"https://aisunzibingfa.com/sunzi/jiu-bian/"},
+    {"@type":"ListItem","position":10,"name":"行军第九","url":"https://aisunzibingfa.com/sunzi/xing-jun/"},
+    {"@type":"ListItem","position":11,"name":"地形第十","url":"https://aisunzibingfa.com/sunzi/di-xing/"},
+    {"@type":"ListItem","position":12,"name":"九地第十一","url":"https://aisunzibingfa.com/sunzi/jiu-di/"},
+    {"@type":"ListItem","position":13,"name":"火攻第十二","url":"https://aisunzibingfa.com/sunzi/huo-gong/"},
+    {"@type":"ListItem","position":14,"name":"用间第十三","url":"https://aisunzibingfa.com/sunzi/yong-jian/"},
+    {"@type":"ListItem","position":15,"name":"鬼谷子实战","url":"https://aisunzibingfa.com/guiguzi/"},
+    {"@type":"ListItem","position":16,"name":"捭阖第一","url":"https://aisunzibingfa.com/guiguzi/baihe/"},
+    {"@type":"ListItem","position":17,"name":"反应第二","url":"https://aisunzibingfa.com/guiguzi/fanying/"},
+    {"@type":"ListItem","position":18,"name":"内揵第三","url":"https://aisunzibingfa.com/guiguzi/neijian/"},
+    {"@type":"ListItem","position":19,"name":"抵巇第四","url":"https://aisunzibingfa.com/guiguzi/dixi/"},
+    {"@type":"ListItem","position":20,"name":"飞箝第五","url":"https://aisunzibingfa.com/guiguzi/feiqian/"},
+    {"@type":"ListItem","position":21,"name":"忤合第六","url":"https://aisunzibingfa.com/guiguzi/wuhe/"},
+    {"@type":"ListItem","position":22,"name":"揣第七","url":"https://aisunzibingfa.com/guiguzi/chuai/"},
+    {"@type":"ListItem","position":23,"name":"摩第八","url":"https://aisunzibingfa.com/guiguzi/mo/"},
+    {"@type":"ListItem","position":24,"name":"权第九","url":"https://aisunzibingfa.com/guiguzi/quan/"},
+    {"@type":"ListItem","position":25,"name":"谋第十","url":"https://aisunzibingfa.com/guiguzi/mou/"},
+    {"@type":"ListItem","position":26,"name":"决第十一","url":"https://aisunzibingfa.com/guiguzi/jue/"},
+    {"@type":"ListItem","position":27,"name":"符言第十二","url":"https://aisunzibingfa.com/guiguzi/fuyan/"},
+    {"@type":"ListItem","position":28,"name":"本经阴符七术","url":"https://aisunzibingfa.com/guiguzi/benjing/"},
+    {"@type":"ListItem","position":29,"name":"持枢·中经","url":"https://aisunzibingfa.com/guiguzi/chishu/"}
+  ]
+}
+</script>
+{{ end }}
